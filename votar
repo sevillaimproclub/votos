@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Votación de Colores</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column; /* Alineación vertical */
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.6s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Contenedores */
+        .contenedor-menu, #btn-regresar {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Clase para ocultar elementos */
+        .oculto {
+            display: none !important;
+        }
+
+        /* Botones principales */
+        button {
+            padding: 15px 40px;
+            font-size: 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        button:active { transform: scale(0.95); }
+
+        .btn-morado { background-color: #8e44ad; color: white; }
+        .btn-amarillo { background-color: #f1c40f; color: #2c3e50; }
+        
+        /* Botón de volver */
+        #btn-regresar {
+            position: relative;
+            cursor: pointer;
+            border: 2px solid #333;
+            color: #333;
+            background: white;
+        }
+
+        /* Logo del Show */
+        .logo-container {
+            position: absolute;
+            bottom: 30px;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .logo-container img {
+            max-width: 150px;
+            height: auto;
+            /* Si la imagen no carga, no muestra el cuadro de error */
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body id="fondo">
+
+    <div id="menu" class="contenedor-menu">
+        <h1>¿A qué equipo quieres votar?</h1>
+        <button class="btn-morado" onclick="votar('#8e44ad')">Equipo Morado</button>
+        <button class="btn-amarillo" onclick="votar('#f1c40f')">Equipo Amarillo</button>
+    </div>
+
+    <button id="btn-regresar" class="oculto" onclick="resetear()">
+        Cambiar voto
+    </button>
+
+    <div class="logo-container">
+        <img src="logo.png" alt="" onerror="this.style.display='none'">
+    </div>
+
+    <script>
+        const fondo = document.getElementById('fondo');
+        const menu = document.getElementById('menu');
+        const btnRegresar = document.getElementById('btn-regresar');
+
+        function votar(color) {
+            // Aplicamos el color al fondo
+            fondo.style.backgroundColor = color;
+            // Ocultamos el menú y mostramos el botón de cambiar
+            menu.classList.add('oculto');
+            btnRegresar.classList.remove('oculto');
+        }
+
+        function resetear() {
+            // Volvemos al estado original
+            fondo.style.backgroundColor = "white"; // O el color que prefieras de base
+            menu.classList.remove('oculto');
+            btnRegresar.classList.add('oculto');
+        }
+    </script>
+
+</body>
+</html>
